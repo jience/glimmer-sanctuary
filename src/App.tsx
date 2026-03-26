@@ -49,12 +49,17 @@ function App() {
     
     // Tiny delay to ensure component is rendered
     setTimeout(async () => {
-      const posterElement = document.querySelector('.glimmer-poster-container') as HTMLElement;
-      if (posterElement) {
+      try {
+        const posterElement = document.querySelector('.glimmer-poster-container') as HTMLElement;
+        if (!posterElement) {
+          throw new Error('Poster element not found');
+        }
+
         const canvas = await html2canvas(posterElement, {
           useCORS: true,
           scale: 2,
           backgroundColor: '#000',
+          logging: false,
         });
         
         canvas.toBlob((blob) => {
@@ -63,6 +68,9 @@ function App() {
           }
           setIsSharing(false);
         }, 'image/png');
+      } catch (error) {
+        console.error('Failed to create poster:', error);
+        setIsSharing(false);
       }
     }, 100);
   };
@@ -99,6 +107,7 @@ function App() {
          <div className="w-[1080px] h-[1920px] bg-black relative flex flex-col justify-end p-20">
             <img 
               src={currentMoment.imageUrl} 
+              crossOrigin="anonymous"
               className="absolute inset-0 w-full h-full object-cover opacity-80"
               alt=""
             />
