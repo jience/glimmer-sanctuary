@@ -1,20 +1,19 @@
 import { VisualLayer } from './components/VisualLayer';
+import { AudioLayer } from './components/AudioLayer';
 import { useStreamEngine } from './hooks/useStreamEngine';
 
 function App() {
-  const { currentMoment, togglePause } = useStreamEngine();
+  const { currentMoment, isPaused, togglePause } = useStreamEngine();
 
   return (
     <main 
-      className="relative h-full w-full bg-black cursor-none"
+      className="relative h-full w-full bg-black overflow-hidden cursor-none"
       onClick={togglePause}
     >
       <VisualLayer moment={currentMoment} />
+      <AudioLayer moment={currentMoment} isPaused={isPaused} />
       
-      {/* 
-         Temporarily keeping cursor hidden as per "Invisibility Logic", 
-         but will refine in Task 6 
-      */}
+      {/* UI will be added in the next task */}
     </main>
   );
 }
