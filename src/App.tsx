@@ -104,26 +104,27 @@ function App() {
 
       {/* Hidden Poster Template */}
       <div className="glimmer-poster-container fixed inset-0 z-[-1] pointer-events-none overflow-hidden opacity-0">
-         <div className="w-[1080px] h-[1920px] bg-black relative flex flex-col justify-end p-20">
+         <div className="w-[1080px] h-[1920px] bg-black relative flex flex-col justify-end p-20" style={{ backgroundColor: '#000000' }}>
             <img 
               src={currentMoment.imageUrl} 
               crossOrigin="anonymous"
-              className="absolute inset-0 w-full h-full object-cover opacity-80"
+              className="absolute inset-0 w-full h-full object-cover"
+              style={{ opacity: 0.8 }}
               alt=""
             />
             <div className="relative z-10 space-y-12">
                <div className="space-y-4">
-                  <h1 className="text-8xl font-light tracking-widest text-white uppercase">{currentMoment.title}</h1>
-                  <p className="text-2xl text-white/60 tracking-[0.4em] uppercase">{currentMoment.location}</p>
+                  <h1 className="text-8xl font-light tracking-widest uppercase" style={{ color: '#ffffff' }}>{currentMoment.title}</h1>
+                  <p className="text-2xl tracking-[0.4em] uppercase" style={{ color: 'rgba(255, 255, 255, 0.6)' }}>{currentMoment.location}</p>
                </div>
-               <p className="text-4xl leading-relaxed text-white/90 italic border-l-4 border-white/20 pl-12 py-4">"{currentMoment.story}"</p>
-               <div className="pt-12 flex justify-between items-end border-t border-white/10">
+               <p className="text-4xl leading-relaxed italic border-l-4 pl-12 py-4" style={{ color: 'rgba(255, 255, 255, 0.9)', borderColor: 'rgba(255, 255, 255, 0.2)' }}>"{currentMoment.story}"</p>
+               <div className="pt-12 flex justify-between items-end border-t" style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }}>
                   <div>
-                     <p className="text-xl tracking-widest text-white/40 uppercase">A Glimmer By</p>
-                     <p className="text-2xl text-white/80">{currentMoment.author}</p>
+                     <p className="text-xl tracking-widest uppercase" style={{ color: 'rgba(255, 255, 255, 0.4)' }}>A Glimmer By</p>
+                     <p className="text-2xl" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>{currentMoment.author}</p>
                   </div>
                   <div className="text-right">
-                     <p className="text-xl tracking-[0.5em] text-white/20 uppercase font-bold">Glimmer</p>
+                     <p className="text-xl tracking-[0.5em] uppercase font-bold" style={{ color: 'rgba(255, 255, 255, 0.2)' }}>Glimmer</p>
                   </div>
                </div>
             </div>
