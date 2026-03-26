@@ -1,73 +1,46 @@
-# React + TypeScript + Vite
+# Glimmer Sanctuary 🌌
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **“在忙碌的世界中，捕捉那些转瞬即逝的小确幸。”**
 
-Currently, two official plugins are available:
+Glimmer Sanctuary 是一个数字化的“精神避难所”，旨在帮助用户发现并珍惜生活中的细微乐趣。通过沉浸式的全屏影像、环境音效和感人至深的微故事，它为现代人提供了一个可以随时“抽离”现实、驻足冥想的纯净空间。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ 核心体验
 
-## React Compiler
+- **🌌 纯净流动 (Infinite Stream):** 全屏高清影像，配合 3-5 秒的呼吸式淡入淡出效果，让视觉体验如梦境般流畅。
+- **🎵 沉浸声场 (Ambient Soundscape):** 每一张画面都配有专属的白噪音（如湖水荡漾、森林鸟鸣、京都晨钟），并随画面切换自动平滑淡入。
+- **📖 微光故事 (Micro-stories):** 每一份“乐趣”背后都有一段百字以内的发现者笔记，揭示平凡生活中的非凡瞬间。
+- **🌫️ 极简交互 (Zen Interaction):** UI 具备“隐形逻辑”——无操作 5 秒后自动消失，将整个屏幕完全留给美景。
+- **🖼️ 瞬间海报 (Glimmer Poster):** 一键将当前的瞬间生成为极简主义风格的数字海报，分享治愈的力量。
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ 技术栈
 
-## Expanding the ESLint configuration
+- **前端框架:** React + TypeScript (Vite 驱动)
+- **动画引擎:** Framer Motion (实现丝滑的跨场过渡与 UI 渐变)
+- **音频引擎:** Howler.js (处理多声道环境音的无缝循环与淡写)
+- **样式方案:** Tailwind CSS v4 (极致轻量化的视觉定制)
+- **离线增强:** Vite PWA Plugin (支持全屏 standalone 模式与离线缓存)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🚀 快速开始
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 安装依赖
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 启动开发环境
+```bash
+npm run dev
 ```
+
+### 构建生产版本
+```bash
+npm run build
+```
+
+## 📱 PWA 体验
+
+Glimmer Sanctuary 已完全适配 PWA 标准。建议在手机端或桌面浏览器中选择 **“添加至主屏幕”**。它将作为一个独立的应用程序运行，隐藏所有浏览器控件，为您提供最纯粹的全屏沉浸体验。
+
+---
+
+*由 Gemini CLI 协助设计与构建。愿你在微光中找到宁静。*
