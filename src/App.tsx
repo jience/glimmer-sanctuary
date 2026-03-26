@@ -1,11 +1,22 @@
+import { VisualLayer } from './components/VisualLayer';
+import { useStreamEngine } from './hooks/useStreamEngine';
+
 function App() {
+  const { currentMoment, togglePause } = useStreamEngine();
+
   return (
-    <div className="flex h-full w-full items-center justify-center bg-black">
-      <h1 className="text-2xl font-light tracking-widest text-zinc-500 animate-pulse uppercase">
-        Glimmer Sanctuary
-      </h1>
-    </div>
-  )
+    <main 
+      className="relative h-full w-full bg-black cursor-none"
+      onClick={togglePause}
+    >
+      <VisualLayer moment={currentMoment} />
+      
+      {/* 
+         Temporarily keeping cursor hidden as per "Invisibility Logic", 
+         but will refine in Task 6 
+      */}
+    </main>
+  );
 }
 
-export default App
+export default App;
