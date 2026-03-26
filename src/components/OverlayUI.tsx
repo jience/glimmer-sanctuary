@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { Info, Share2, Maximize2, Play, Pause } from 'lucide-react';
+import { Info, Share2, Maximize2, Minimize2, Play, Pause } from 'lucide-react';
 import type { Moment } from '../types';
 
 interface OverlayUIProps {
@@ -9,6 +9,8 @@ interface OverlayUIProps {
   onOpenStory: () => void;
   onShare: () => void;
   onTogglePause: () => void;
+  onToggleFullscreen: () => void;
+  isFullscreen: boolean;
 }
 
 export function OverlayUI({
@@ -17,7 +19,9 @@ export function OverlayUI({
   isPaused,
   onOpenStory,
   onShare,
-  onTogglePause
+  onTogglePause,
+  onToggleFullscreen,
+  isFullscreen
 }: OverlayUIProps) {
   return (
     <AnimatePresence>
@@ -31,8 +35,11 @@ export function OverlayUI({
         >
           {/* Top Row: System Icons */}
           <div className="flex justify-end gap-6 pointer-events-auto">
-             <button className="text-white/60 hover:text-white transition-colors">
-               <Maximize2 size={24} />
+             <button 
+                onClick={(e) => { e.stopPropagation(); onToggleFullscreen(); }}
+                className="text-white/60 hover:text-white transition-colors"
+             >
+               {isFullscreen ? <Minimize2 size={24} /> : <Maximize2 size={24} />}
              </button>
           </div>
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import html2canvas from 'html2canvas';
 import { VisualLayer } from './components/VisualLayer';
 import { AudioLayer } from './components/AudioLayer';
@@ -13,6 +13,25 @@ function App() {
   const isUIVisible = useInactivity(5000);
   const [isStoryOpen, setIsStoryOpen] = useState(false);
   const [isSharing, setIsSharing] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+  }, []);
+
+  const toggleFullscreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch((err) => {
+        console.error(`Error attempting to enable fullscreen: ${err.message}`);
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  };
 
   const handleOpenStory = () => {
     setIsStoryOpen(true);
@@ -28,7 +47,7 @@ function App() {
     if (isSharing) return;
     setIsSharing(true);
     
-    // Tiny delay to ensure component is rendered (though it's always hidden)
+    // Tiny delay to ensure component is rendered
     setTimeout(async () => {
       const posterElement = document.querySelector('.glimmer-poster-container') as HTMLElement;
       if (posterElement) {
@@ -62,9 +81,11 @@ function App() {
         moment={currentMoment}
         isVisible={isUIVisible && !isStoryOpen && !isSharing}
         isPaused={isPaused}
+        isFullscreen={isFullscreen}
         onOpenStory={handleOpenStory}
         onShare={handleShare}
         onTogglePause={togglePause}
+        onToggleFullscreen={toggleFullscreen}
       />
 
       <StoryPanel 
