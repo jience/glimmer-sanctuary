@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, MapPin, User } from 'lucide-react';
-import { Moment } from '../types';
+import type { Moment } from '../types';
 
 interface StoryPanelProps {
   moment: Moment;

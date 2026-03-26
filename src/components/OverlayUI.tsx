@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { Info, Share2, Volume2, VolumeX, Maximize2, Play, Pause } from 'lucide-react';
-import { Moment } from '../types';
+import { Info, Share2, Maximize2, Play, Pause } from 'lucide-react';
+import type { Moment } from '../types';
 
 interface OverlayUIProps {
   moment: Moment;

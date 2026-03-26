@@ -1,4 +1,4 @@
-import { Moment } from '../types';
+import type { Moment } from '../types';
 
 export const moments: Moment[] = [
   {

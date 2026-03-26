@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { Moment } from '../types';
+import type { Moment } from '../types';
 
 interface VisualLayerProps {
   moment: Moment;

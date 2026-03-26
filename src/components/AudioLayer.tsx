@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Howl } from 'howler';
-import { Moment } from '../types';
+import type { Moment } from '../types';
 
 interface AudioLayerProps {
   moment: Moment;
@@ -36,7 +36,7 @@ export function AudioLayer({ moment, isPaused }: AudioLayerProps) {
         setTimeout(() => newSound.stop(), 1000);
       }
     };
-  }, [moment.id]);
+  }, [moment.id, moment.audioUrl]);
 
   useEffect(() => {
     if (soundRef.current) {

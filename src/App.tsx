@@ -1,10 +1,10 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import html2canvas from 'html2canvas';
 import { VisualLayer } from './components/VisualLayer';
 import { AudioLayer } from './components/AudioLayer';
 import { OverlayUI } from './components/OverlayUI';
 import { StoryPanel } from './components/StoryPanel';
-import { SharePoster, downloadBlob } from './components/SharePoster';
+import { downloadBlob } from './components/SharePoster';
 import { useStreamEngine } from './hooks/useStreamEngine';
 import { useInactivity } from './hooks/useInactivity';
 
@@ -13,9 +13,6 @@ function App() {
   const isUIVisible = useInactivity(5000);
   const [isStoryOpen, setIsStoryOpen] = useState(false);
   const [isSharing, setIsSharing] = useState(false);
-  
-  // Ref for the poster component to trigger capture
-  const posterContainerRef = useRef<HTMLDivElement>(null);
 
   const handleOpenStory = () => {
     setIsStoryOpen(true);
