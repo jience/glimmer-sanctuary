@@ -58,8 +58,18 @@ function App() {
         const canvas = await html2canvas(posterElement, {
           useCORS: true,
           scale: 2,
-          backgroundColor: '#000',
+          backgroundColor: '#000000',
           logging: false,
+          onclone: (clonedDoc) => {
+            // Remove modern CSS that html2canvas cannot parse (oklch, oklab)
+            // This is a known issue with html2canvas and Tailwind v4
+            const styles = clonedDoc.querySelectorAll('style');
+            styles.forEach(style => {
+              if (style.textContent?.includes('oklch') || style.textContent?.includes('oklab')) {
+                style.remove();
+              }
+            });
+          }
         });
         
         canvas.toBlob((blob) => {
@@ -102,29 +112,52 @@ function App() {
         onClose={handleCloseStory}
       />
 
-      {/* Hidden Poster Template */}
-      <div className="glimmer-poster-container fixed inset-0 z-[-1] pointer-events-none overflow-hidden opacity-0">
-         <div className="w-[1080px] h-[1920px] bg-black relative flex flex-col justify-end p-20" style={{ backgroundColor: '#000000' }}>
+      {/* Hidden Poster Template - Strictly No Tailwind Classes in children */}
+      <div className="glimmer-poster-container" style={{ position: 'fixed', inset: 0, zIndex: -1, pointerEvents: 'none', overflow: 'hidden', opacity: 0 }}>
+         <div 
+           style={{ 
+             width: '1080px', 
+             height: '1920px', 
+             backgroundColor: '#000000',
+             position: 'relative',
+             display: 'flex',
+             flexDirection: 'column',
+             justifyContent: 'flex-end',
+             padding: '80px'
+           }}
+         >
             <img 
               src={currentMoment.imageUrl} 
               crossOrigin="anonymous"
-              className="absolute inset-0 w-full h-full object-cover"
-              style={{ opacity: 0.8 }}
+              style={{ 
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                opacity: 0.8 
+              }}
               alt=""
             />
-            <div className="relative z-10 space-y-12">
-               <div className="space-y-4">
-                  <h1 className="text-8xl font-light tracking-widest uppercase" style={{ color: '#ffffff' }}>{currentMoment.title}</h1>
-                  <p className="text-2xl tracking-[0.4em] uppercase" style={{ color: 'rgba(255, 255, 255, 0.6)' }}>{currentMoment.location}</p>
+            <div style={{ position: 'relative', zIndex: 10 }}>
+               <div style={{ marginBottom: '60px' }}>
+                  <h1 style={{ fontSize: '96px', fontWeight: 300, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#ffffff', margin: 0, marginBottom: '20px', lineHeight: 1 }}>{currentMoment.title}</h1>
+                  <p style={{ fontSize: '24px', letterSpacing: '0.4em', textTransform: 'uppercase', color: 'rgba(255, 255, 255, 0.6)', margin: 0 }}>{currentMoment.location}</p>
                </div>
-               <p className="text-4xl leading-relaxed italic border-l-4 pl-12 py-4" style={{ color: 'rgba(255, 255, 255, 0.9)', borderColor: 'rgba(255, 255, 255, 0.2)' }}>"{currentMoment.story}"</p>
-               <div className="pt-12 flex justify-between items-end border-t" style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }}>
+               
+               <div style={{ marginBottom: '80px' }}>
+                 <p style={{ fontSize: '40px', lineHeight: 1.5, fontStyle: 'italic', color: 'rgba(255, 255, 255, 0.9)', borderLeft: '4px solid rgba(255, 255, 255, 0.2)', paddingLeft: '48px', paddingTop: '16px', paddingBottom: '16px', margin: 0 }}>
+                    "{currentMoment.story}"
+                 </p>
+               </div>
+
+               <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.1)', paddingTop: '48px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
                   <div>
-                     <p className="text-xl tracking-widest uppercase" style={{ color: 'rgba(255, 255, 255, 0.4)' }}>A Glimmer By</p>
-                     <p className="text-2xl" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>{currentMoment.author}</p>
+                     <p style={{ fontSize: '20px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255, 255, 255, 0.4)', margin: 0, marginBottom: '8px' }}>A Glimmer By</p>
+                     <p style={{ fontSize: '24px', color: 'rgba(255, 255, 255, 0.8)', margin: 0 }}>{currentMoment.author}</p>
                   </div>
-                  <div className="text-right">
-                     <p className="text-xl tracking-[0.5em] uppercase font-bold" style={{ color: 'rgba(255, 255, 255, 0.2)' }}>Glimmer</p>
+                  <div style={{ textAlign: 'right' }}>
+                     <p style={{ fontSize: '20px', letterSpacing: '0.5em', textTransform: 'uppercase', fontWeight: 'bold', color: 'rgba(255, 255, 255, 0.2)', margin: 0 }}>Glimmer</p>
                   </div>
                </div>
             </div>
