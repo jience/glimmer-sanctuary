@@ -57,18 +57,28 @@ function App() {
 
         const canvas = await html2canvas(posterElement, {
           useCORS: true,
+          allowTaint: true,
           scale: 2,
           backgroundColor: '#000000',
           logging: false,
           onclone: (clonedDoc) => {
             // Remove modern CSS that html2canvas cannot parse (oklch, oklab)
-            // This is a known issue with html2canvas and Tailwind v4
+            // But we keep the inline styles we've carefully added
             const styles = clonedDoc.querySelectorAll('style');
             styles.forEach(style => {
               if (style.textContent?.includes('oklch') || style.textContent?.includes('oklab')) {
                 style.remove();
               }
             });
+
+            // Ensure the cloned poster is technically "visible" for the capture engine
+            const clonedPoster = clonedDoc.querySelector('.glimmer-poster-container') as HTMLElement;
+            if (clonedPoster) {
+              clonedPoster.style.opacity = '1';
+              clonedPoster.style.visibility = 'visible';
+              clonedPoster.style.left = '0';
+              clonedPoster.style.top = '0';
+            }
           }
         });
         
@@ -82,7 +92,7 @@ function App() {
         console.error('Failed to create poster:', error);
         setIsSharing(false);
       }
-    }, 100);
+    }, 200); // Increased timeout to 200ms
   };
 
   return (
@@ -112,8 +122,20 @@ function App() {
         onClose={handleCloseStory}
       />
 
-      {/* Hidden Poster Template - Strictly No Tailwind Classes in children */}
-      <div className="glimmer-poster-container" style={{ position: 'fixed', inset: 0, zIndex: -1, pointerEvents: 'none', overflow: 'hidden', opacity: 0 }}>
+      {/* Hidden Poster Template - Off-screen instead of opacity: 0 */}
+      <div 
+        className="glimmer-poster-container" 
+        style={{ 
+          position: 'fixed', 
+          top: '-9999px', 
+          left: '-9999px', 
+          zIndex: -1, 
+          pointerEvents: 'none', 
+          overflow: 'hidden',
+          width: '1080px',
+          height: '1920px'
+        }}
+      >
          <div 
            style={{ 
              width: '1080px', 
