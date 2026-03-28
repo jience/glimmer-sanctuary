@@ -41,6 +41,4 @@ npm run build
 
 Glimmer Sanctuary is fully PWA-compliant. We recommend choosing **"Add to Home Screen"** on mobile or desktop browsers. It will run as a standalone app, hiding all browser controls for a pure, full-screen immersive experience.
 
----
-
-*Designed and built with the assistance of Gemini CLI. May you find peace in the glimmer.*
+May you find peace in the glimmer.
